@@ -3,5 +3,6 @@
   "short_name": "Agentic OS",
   "description": "Self-hosted AI agents for teams: tools, knowledge bases, Slack, approvals",
   "category": "AI/ML",
-  "image": "https://raw.githubusercontent.com/two-workspaces/agenticos/main/icon.svg"
+  "image": "https://raw.githubusercontent.com/two-workspaces/agenticos/main/icon.svg",
+  "id": "83fe76a5-12c8-4799-a90a-91d986bf9755"
 }

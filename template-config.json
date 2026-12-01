@@ -1,0 +1,516 @@
+{
+  "buckets": {
+    "d423bc9f-9a58-4b12-a1ba-2af4ecfc44f9": {
+      "name": "Files"
+    }
+  },
+  "services": {
+    "214f71ba-094a-46fe-ab5b-02f8ed7e259e": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/agenticos/main/icon.svg",
+      "name": "AgenticOS",
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/api/health",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "ghcr.io/two-workspaces/agenticos-web:0e1d015"
+      },
+      "variables": {
+        "PORT": {
+          "defaultValue": "3000",
+          "description": "Port of the web app; its Railway domain points here. Leave it at 3000.",
+          "isOptional": false
+        },
+        "BACKEND_URL": {
+          "defaultValue": "http://${{API.RAILWAY_PRIVATE_DOMAIN}}:8000",
+          "description": "The API over the private network. Leave as is.",
+          "isOptional": false
+        },
+        "PUBLIC_API_URL": {
+          "defaultValue": "https://${{API.RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "The API's public address, which browsers call. Change it when you give the API a custom domain.",
+          "isOptional": false
+        },
+        "PUBLIC_WS_URL": {
+          "defaultValue": "wss://${{API.RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "The API's public address for live updates.",
+          "isOptional": false
+        },
+        "PUBLIC_SITE_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "This web app's address. Change it when you add a custom domain.",
+          "isOptional": false
+        },
+        "OAUTH_PROVIDERS": {
+          "defaultValue": "none",
+          "description": "Sign-in buttons to show: none, or a list such as google,github once you set those up on the API.",
+          "isOptional": true
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "900",
+          "description": "The web app is healthy once the API answers, which takes a few minutes on the first boot.",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:3000": {
+            "port": 3000
+          }
+        },
+        "tcpProxies": {}
+      },
+      "volumeMounts": {}
+    },
+    "f08d4a4d-77ab-4adc-a15a-5153fbd86493": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/agenticos/main/icon.svg",
+      "name": "API",
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/api/v1/health",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "ghcr.io/two-workspaces/agenticos:0e1d015"
+      },
+      "variables": {
+        "AGENTICOS_SERVICE": {
+          "defaultValue": "api",
+          "description": "Runs the AgenticOS API. Leave as is.",
+          "isOptional": false
+        },
+        "PORT": {
+          "defaultValue": "8000",
+          "description": "Port of the API; its Railway domain points here. Leave it at 8000.",
+          "isOptional": false
+        },
+        "ADMIN_EMAIL": {
+          "defaultValue": "",
+          "description": "The email you sign in with. The owner account is created with it on the first boot.",
+          "isOptional": false
+        },
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(20, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}Aa7",
+          "description": "Generated password for the owner account; copy it from here to sign in. Only used on the first boot.",
+          "isOptional": false
+        },
+        "ORG_NAME": {
+          "defaultValue": "My Organization",
+          "description": "Name of the first organization, used on the first boot.",
+          "isOptional": true
+        },
+        "BOOTSTRAP_PROVIDER": {
+          "defaultValue": "openai",
+          "description": "Model provider of the demo agent: openai, anthropic, google or openrouter. Used on the first boot.",
+          "isOptional": true
+        },
+        "BOOTSTRAP_API_KEY": {
+          "defaultValue": "",
+          "description": "Optional: an API key for BOOTSTRAP_PROVIDER, so the demo agent answers straight away. You can add keys later under Settings.",
+          "isOptional": true
+        },
+        "SECRET_KEY": {
+          "defaultValue": "${{secret(64, \"0123456789abcdef\")}}",
+          "description": "Generated key that signs sign-in tokens. Changing it signs everyone out.",
+          "isOptional": false
+        },
+        "VAULT_MASTER_KEY": {
+          "defaultValue": "${{secret(64, \"0123456789abcdef\")}}",
+          "description": "Generated key that encrypts the API keys and tokens AgenticOS stores. Keep it: if it changes, they must be entered again.",
+          "isOptional": false
+        },
+        "API_KEY": {
+          "defaultValue": "${{secret(48, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated key for AgenticOS's shared programmatic access.",
+          "isOptional": false
+        },
+        "ENVIRONMENT": {
+          "defaultValue": "production",
+          "description": "Runs AgenticOS with its production checks. Leave as is.",
+          "isOptional": false
+        },
+        "DEBUG": {
+          "defaultValue": "false",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_HOST": {
+          "defaultValue": "${{Postgres.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Postgres over the private network. Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_PORT": {
+          "defaultValue": "5432",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "${{Postgres.POSTGRES_USER}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{Postgres.POSTGRES_PASSWORD}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "${{Postgres.POSTGRES_DB}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "REDIS_HOST": {
+          "defaultValue": "${{Redis.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Redis over the private network: rate limits and live updates. Leave as is.",
+          "isOptional": false
+        },
+        "REDIS_PORT": {
+          "defaultValue": "6379",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "REDIS_PASSWORD": {
+          "defaultValue": "${{Redis.REDIS_PASSWORD}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_BACKEND": {
+          "defaultValue": "s3",
+          "description": "Uploaded files go to the Files bucket, which the API and the worker both reach. Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_ENDPOINT": {
+          "defaultValue": "${{Files.ENDPOINT}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_BUCKET": {
+          "defaultValue": "${{Files.BUCKET}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_REGION": {
+          "defaultValue": "${{Files.REGION}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_ACCESS_KEY": {
+          "defaultValue": "${{Files.ACCESS_KEY_ID}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_SECRET_KEY": {
+          "defaultValue": "${{Files.SECRET_ACCESS_KEY}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_PATH_STYLE": {
+          "defaultValue": "false",
+          "description": "Railway buckets use virtual-hosted addresses. Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_ENCRYPTION": {
+          "defaultValue": "sse-s3",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FRONTEND_URL": {
+          "defaultValue": "https://${{AgenticOS.RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Address of the web app, used in emails and redirects. Change it when you add a custom domain.",
+          "isOptional": false
+        },
+        "PUBLIC_SITE_URL": {
+          "defaultValue": "https://${{AgenticOS.RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "Address of the web app. Change it when you add a custom domain.",
+          "isOptional": false
+        },
+        "CORS_ORIGINS": {
+          "defaultValue": "[\"https://${{AgenticOS.RAILWAY_PUBLIC_DOMAIN}}\"]",
+          "description": "Web addresses allowed to call the API, as a JSON list. Add your custom domain here.",
+          "isOptional": false
+        },
+        "PUBLIC_BASE_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "This API's public address: Slack and Mattermost buttons and webhooks call it.",
+          "isOptional": false
+        },
+        "PUBLIC_API_URL": {
+          "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "This API's public address.",
+          "isOptional": false
+        },
+        "PUBLIC_WS_URL": {
+          "defaultValue": "wss://${{RAILWAY_PUBLIC_DOMAIN}}",
+          "description": "This API's public address for live updates.",
+          "isOptional": false
+        },
+        "RATE_LIMIT_TRUST_FORWARDED_FOR": {
+          "defaultValue": "true",
+          "description": "Rate limits read the visitor's address from Railway's proxy. Leave as is.",
+          "isOptional": false
+        },
+        "UVICORN_WORKERS": {
+          "defaultValue": "1",
+          "description": "API processes. Each holds about 0.8 GB; one serves a team well. Raise it for a busy deployment.",
+          "isOptional": true
+        },
+        "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+          "defaultValue": "900",
+          "description": "The first boot applies about 400 database migrations and creates the owner before the API answers; give it time.",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8000": {
+            "port": 8000
+          }
+        },
+        "tcpProxies": {}
+      },
+      "volumeMounts": {}
+    },
+    "756dde28-3bdc-4fbb-b2ea-0fe85a8c56fb": {
+      "icon": "https://raw.githubusercontent.com/two-workspaces/agenticos/main/icon.svg",
+      "name": "Worker",
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "ghcr.io/two-workspaces/agenticos:0e1d015"
+      },
+      "variables": {
+        "AGENTICOS_SERVICE": {
+          "defaultValue": "worker",
+          "description": "Runs the background worker: agent runs, schedules, document ingestion and syncs. Leave as is.",
+          "isOptional": false
+        },
+        "SECRET_KEY": {
+          "defaultValue": "${{API.SECRET_KEY}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "VAULT_MASTER_KEY": {
+          "defaultValue": "${{API.VAULT_MASTER_KEY}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "API_KEY": {
+          "defaultValue": "${{API.API_KEY}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "ENVIRONMENT": {
+          "defaultValue": "production",
+          "description": "Runs AgenticOS with its production checks. Leave as is.",
+          "isOptional": false
+        },
+        "DEBUG": {
+          "defaultValue": "false",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_HOST": {
+          "defaultValue": "${{Postgres.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Postgres over the private network. Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_PORT": {
+          "defaultValue": "5432",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "${{Postgres.POSTGRES_USER}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{Postgres.POSTGRES_PASSWORD}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "POSTGRES_DB": {
+          "defaultValue": "${{Postgres.POSTGRES_DB}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "REDIS_HOST": {
+          "defaultValue": "${{Redis.RAILWAY_PRIVATE_DOMAIN}}",
+          "description": "Redis over the private network: rate limits and live updates. Leave as is.",
+          "isOptional": false
+        },
+        "REDIS_PORT": {
+          "defaultValue": "6379",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "REDIS_PASSWORD": {
+          "defaultValue": "${{Redis.REDIS_PASSWORD}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_BACKEND": {
+          "defaultValue": "s3",
+          "description": "Uploaded files go to the Files bucket, which the API and the worker both reach. Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_ENDPOINT": {
+          "defaultValue": "${{Files.ENDPOINT}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_BUCKET": {
+          "defaultValue": "${{Files.BUCKET}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_REGION": {
+          "defaultValue": "${{Files.REGION}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_ACCESS_KEY": {
+          "defaultValue": "${{Files.ACCESS_KEY_ID}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_SECRET_KEY": {
+          "defaultValue": "${{Files.SECRET_ACCESS_KEY}}",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_PATH_STYLE": {
+          "defaultValue": "false",
+          "description": "Railway buckets use virtual-hosted addresses. Leave as is.",
+          "isOptional": false
+        },
+        "FILE_STORAGE_S3_ENCRYPTION": {
+          "defaultValue": "sse-s3",
+          "description": "Leave as is.",
+          "isOptional": false
+        },
+        "FRONTEND_URL": {
+          "defaultValue": "${{API.FRONTEND_URL}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "PUBLIC_SITE_URL": {
+          "defaultValue": "${{API.PUBLIC_SITE_URL}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "CORS_ORIGINS": {
+          "defaultValue": "${{API.CORS_ORIGINS}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "PUBLIC_BASE_URL": {
+          "defaultValue": "${{API.PUBLIC_BASE_URL}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "PUBLIC_API_URL": {
+          "defaultValue": "${{API.PUBLIC_API_URL}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "PUBLIC_WS_URL": {
+          "defaultValue": "${{API.PUBLIC_WS_URL}}",
+          "description": "Same as on the API service. Leave as is.",
+          "isOptional": false
+        },
+        "WORKER_INGEST_CHILDREN": {
+          "defaultValue": "1",
+          "description": "Processes that parse and embed documents, about 0.4 GB each. Raise it for heavy knowledge-base use.",
+          "isOptional": true
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {}
+    },
+    "40338764-b658-40e7-9f14-3fca688301bb": {
+      "icon": "https://devicons.railway.app/i/postgresql.svg",
+      "name": "Postgres",
+      "deploy": {
+        "startCommand": "docker-entrypoint.sh postgres -c max_connections=200",
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "pgvector/pgvector:0.8.7-pg16"
+      },
+      "variables": {
+        "POSTGRES_DB": {
+          "defaultValue": "agenticos",
+          "description": "Database name",
+          "isOptional": false
+        },
+        "POSTGRES_USER": {
+          "defaultValue": "agenticos",
+          "description": "Database user",
+          "isOptional": false
+        },
+        "POSTGRES_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated database password",
+          "isOptional": false
+        },
+        "PGDATA": {
+          "defaultValue": "/var/lib/postgresql/data/pgdata",
+          "description": "Data subdirectory, which keeps Postgres happy on Railway volumes",
+          "isOptional": false
+        },
+        "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+          "defaultValue": "60",
+          "description": "Time for Postgres to shut down cleanly on redeploy",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {
+        "40338764-b658-40e7-9f14-3fca688301bb": {
+          "mountPath": "/var/lib/postgresql/data"
+        }
+      }
+    },
+    "1f4d9982-189b-43d9-a397-b64118a6bb1d": {
+      "icon": "https://devicons.railway.app/i/redis.svg",
+      "name": "Redis",
+      "deploy": {
+        "startCommand": "/bin/sh -c \"exec docker-entrypoint.sh valkey-server --requirepass $REDIS_PASSWORD --maxmemory 256mb --maxmemory-policy allkeys-lru --save '' --appendonly no\"",
+        "healthcheckPath": null,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "source": {
+        "image": "valkey/valkey:8.1.12-alpine"
+      },
+      "variables": {
+        "REDIS_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated Redis password",
+          "isOptional": false
+        }
+      },
+      "networking": {
+        "serviceDomains": {},
+        "tcpProxies": {}
+      },
+      "volumeMounts": {}
+    }
+  }
+}

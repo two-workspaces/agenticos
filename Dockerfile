@@ -8,7 +8,7 @@ FROM ghcr.io/vstorm-co/agenticos-backend:1.101.0
 USER root
 COPY --chmod=0755 railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 # 0755, not 0644: --chmod applies to the directory COPY creates too, which needs x to be read.
-COPY --chmod=0755 railway/notice.py railway/serve.py railway/first_boot.py /app/railway/
+COPY --chmod=0755 railway/notice.py railway/serve.py railway/first_boot.py railway/db_ready.py /app/railway/
 
 USER appuser
 WORKDIR /app

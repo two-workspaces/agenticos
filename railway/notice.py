@@ -48,6 +48,10 @@ class DualStack(ThreadingHTTPServer):
         self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
         super().server_bind()
 
+    def handle_error(self, request, client_address) -> None:
+        # Probes that hang up mid-request would print a traceback each time.
+        pass
+
 
 signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
 port = int(os.environ.get("PORT") or 8000)

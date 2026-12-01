@@ -63,7 +63,7 @@ cd /app
 if [ "$ROLE" = worker ]; then
   # The API applies the migrations; jobs read tables the newest ones may add.
   n=0
-  until agenticos db current 2>/dev/null | grep -q '(head)'; do
+  until python /app/railway/db_ready.py; do
     [ $((n % 12)) -eq 0 ] && log "waiting for the API to bring the database up to date"
     n=$((n + 1))
     sleep 5
