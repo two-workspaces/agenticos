@@ -30,7 +30,7 @@ else mem_mb=$total_mb; fi
 log "memory limit about ${mem_mb} MB (cgroup ${cg_mb}, RAM ${total_mb})"
 case "${SKIP_MEMORY_CHECK:-}" in true | 1 | yes) ;; *)
   if [ "$mem_mb" -gt 0 ] && [ "$mem_mb" -lt 1400 ]; then
-    notice "AgenticOS needs more than 1 GB of memory per service: at rest its API uses about 0.8 GB and its worker about 1.1 GB. This workspace's services can use about ${mem_mb} MB, the Free or Trial plan's limit. Move the workspace to the Hobby plan or higher, then redeploy all AgenticOS services."
+    notice "AgenticOS needs more than 1 GB of memory per service: at rest its API uses about 0.85 GB and its worker about 1.2 GB. This workspace's services can use about ${mem_mb} MB, the Free or Trial plan's limit. Move the workspace to the Hobby plan or higher, then redeploy all AgenticOS services."
   fi ;;
 esac
 

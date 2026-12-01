@@ -41,12 +41,12 @@ elif [ "$total_mb" -gt 0 ] && [ "$total_mb" -lt 900 ]; then mem_mb=476
 else mem_mb=$total_mb; fi
 log "role $ROLE, memory limit about ${mem_mb} MB (cgroup ${cg_mb}, RAM ${total_mb})"
 
-# At rest the API holds about 0.8 GB and the worker about 1.1 GB (measured 2026-12-01 on
-# 1.101.0), so a Free (0.5 GB) or Trial (1 GB) service is killed for memory over and over.
+# At rest the API holds about 0.85 GB (1.6 GB at its first boot) and the worker about 1.2 GB
+# (measured on Railway 2026-12-01 on 1.101.0), so a Free (0.5 GB) or Trial (1 GB) service is killed for memory over and over.
 # Every service in a workspace has the same cap, so this also stops the services that would fit.
 case "${SKIP_MEMORY_CHECK:-}" in true | 1 | yes) ;; *)
   if [ "$mem_mb" -gt 0 ] && [ "$mem_mb" -lt 1400 ]; then
-    stop "AgenticOS needs more than 1 GB of memory per service: at rest its API uses about 0.8 GB and its worker about 1.1 GB. This service can use about ${mem_mb} MB, the Free or Trial plan's limit. Move the workspace to the Hobby plan or higher, then redeploy all AgenticOS services."
+    stop "AgenticOS needs more than 1 GB of memory per service: at rest its API uses about 0.85 GB and its worker about 1.2 GB. This service can use about ${mem_mb} MB, the Free or Trial plan's limit. Move the workspace to the Hobby plan or higher, then redeploy all AgenticOS services."
   fi ;;
 esac
 

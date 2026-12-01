@@ -10,7 +10,7 @@ This is a community template, not made or supported by the AgenticOS authors.
 
 Before deploying, set `ADMIN_EMAIL` on the API service to your email. Optionally set `BOOTSTRAP_API_KEY` to a key for `BOOTSTRAP_PROVIDER` (`openai` by default; also `anthropic`, `google` or `openrouter`) so the demo agent answers straight away. Deploy and wait for the green checks: the first boot applies the database migrations and creates your account, which takes a few minutes. Then open the **AgenticOS** service's Railway domain and sign in with `ADMIN_EMAIL` and the generated `ADMIN_PASSWORD` from the API service's Variables tab. Change the password under your profile afterwards; the variable is only used on the first boot.
 
-**Plan:** AgenticOS needs the Hobby plan or higher. At rest the API uses about 0.8 GB and the worker about 0.9-1.1 GB, more than the Free (0.5 GB) and Trial (1 GB) plans allow a service. On those plans every service shows a page saying so instead of being killed for memory over and over; upgrade the workspace and redeploy.
+**Plan:** AgenticOS needs the Hobby plan or higher. At rest the API uses about 0.85 GB (up to 1.6 GB while its first boot migrates) and the worker about 1.2 GB, more than the Free (0.5 GB) and Trial (1 GB) plans allow a service. On those plans every service shows a page saying so instead of being killed for memory over and over; upgrade the workspace and redeploy.
 
 **Why sign-up is closed:** AgenticOS lets anyone register by default, and on a public address that would admit strangers. The template switches it to invite only on the first boot. Invite your team under Organization > Members; to change the policy, go to Admin > System.
 
