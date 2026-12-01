@@ -1,0 +1,7 @@
+{
+  "name": "AgenticOS",
+  "short_name": "Agentic OS",
+  "description": "Self-hosted AI agents for teams: tools, knowledge bases, Slack, approvals",
+  "category": "AI/ML",
+  "image": "https://raw.githubusercontent.com/two-workspaces/agenticos/main/icon.svg"
+}

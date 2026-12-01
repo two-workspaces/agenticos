@@ -1,0 +1,13 @@
+# AgenticOS web app on Railway: upstream's frontend image, pinned to the same release as the
+# backend in Dockerfile. The wrapper adds a start script that shows a notice page instead of
+# starting the app when the workspace's plan is too small for the backend to run.
+FROM ghcr.io/vstorm-co/agenticos-frontend:1.101.0
+
+USER root
+COPY --chmod=0755 railway-web-entrypoint.sh /usr/local/bin/railway-web-entrypoint.sh
+COPY --chmod=0644 railway/notice.mjs /app/railway-notice.mjs
+
+USER nextjs
+WORKDIR /app
+ENTRYPOINT ["/usr/local/bin/railway-web-entrypoint.sh"]
+CMD []
