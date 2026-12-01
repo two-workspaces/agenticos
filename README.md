@@ -12,9 +12,9 @@ Before deploying, set `ADMIN_EMAIL` on the API service to your email. Optionally
 
 **Plan:** AgenticOS needs the Hobby plan or higher. At rest the API uses about 0.85 GB (up to 1.6 GB while its first boot migrates) and the worker about 1.2 GB, more than the Free (0.5 GB) and Trial (1 GB) plans allow a service. On those plans every service shows a page saying so instead of being killed for memory over and over; upgrade the workspace and redeploy.
 
-**Why sign-up is closed:** AgenticOS lets anyone register by default, and on a public address that would admit strangers. The template switches it to invite only on the first boot. Invite your team under Organization > Members; to change the policy, go to Admin > System.
+**Why sign-up is closed:** AgenticOS lets anyone register by default, and on a public address that would admit strangers. The template switches it to invite only on the first boot. Invite your team from the Organization page; to change the policy, open Admin > Deployment > Access & accounts. The sign-in page still shows a Register link, but it refuses anyone without an invitation.
 
-**Model keys:** if you skipped `BOOTSTRAP_API_KEY`, add a key under Settings > AI providers. Keys and tokens you store are encrypted with `VAULT_MASTER_KEY`. Keep that variable: if it is lost or changed, every stored key has to be entered again.
+**Model keys:** if you skipped `BOOTSTRAP_API_KEY`, add one under Connections > Vault, then choose the model for each agent in its Agent Builder (the Architect and the AgenticOS assistant both start without one). Keys and tokens you store are encrypted with `VAULT_MASTER_KEY`. Keep that variable: if it is lost or changed, every stored key has to be entered again.
 
 **Your data:** users, agents, chats, knowledge bases and their embeddings are in the Postgres service, on its volume. Uploaded documents, chat attachments and generated images live in the Files bucket, which the API and the worker both use. Redis only holds rate limits and live updates. Redeploys keep everything, and the API applies AgenticOS's migrations on every start, so a new image upgrades the database by itself.
 

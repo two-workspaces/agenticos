@@ -15,7 +15,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "ghcr.io/two-workspaces/agenticos-web:0e1d015"
+        "image": "ghcr.io/two-workspaces/agenticos-web:b0789f5"
       },
       "variables": {
         "PORT": {
@@ -74,7 +74,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "ghcr.io/two-workspaces/agenticos:0e1d015"
+        "image": "ghcr.io/two-workspaces/agenticos:b0789f5"
       },
       "variables": {
         "AGENTICOS_SERVICE": {
@@ -109,7 +109,7 @@
         },
         "BOOTSTRAP_API_KEY": {
           "defaultValue": "",
-          "description": "Optional: an API key for BOOTSTRAP_PROVIDER, so the demo agent answers straight away. You can add keys later under Settings.",
+          "description": "Optional: an API key for BOOTSTRAP_PROVIDER, so the demo agent answers straight away. You can add keys later under Connections > Vault.",
           "isOptional": true
         },
         "SECRET_KEY": {
@@ -283,7 +283,7 @@
         "restartPolicyMaxRetries": 10
       },
       "source": {
-        "image": "ghcr.io/two-workspaces/agenticos:0e1d015"
+        "image": "ghcr.io/two-workspaces/agenticos:b0789f5"
       },
       "variables": {
         "AGENTICOS_SERVICE": {
