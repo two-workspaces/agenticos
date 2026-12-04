@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/agentic-os)
 
-AgenticOS is an open-source platform where a team builds and runs its AI agents together: agents with tools, knowledge bases and 4,700+ MCP servers, shared chat, routines that run on a schedule, approvals before risky actions, budgets, an audit trail, and connections to Slack, Mattermost, Telegram and more. It works with your own model keys (OpenAI, Anthropic, Google, OpenRouter and others) and is licensed Apache-2.0. This template runs AgenticOS 1.101.0 on Railway: the web app, the API, the background worker, Postgres with pgvector, Redis and a bucket for files, with your owner account ready on the first boot and sign-up closed to invitations.
+[AgenticOS](https://github.com/vstorm-co/agenticos) is an open-source platform where a team builds and runs its AI agents together: agents with tools, knowledge bases and 4,700+ MCP servers, shared chat, routines that run on a schedule, approvals before risky actions, budgets, an audit trail, and connections to Slack, Mattermost, Telegram and more. It works with your own model keys (OpenAI, Anthropic, Google, OpenRouter and others) and is licensed Apache-2.0. This template runs AgenticOS 1.101.0 on Railway: the web app, the API, the background worker, Postgres with pgvector, Redis and a bucket for files, with your owner account ready on the first boot and sign-up closed to invitations.
 
 This is a community template, not made or supported by the AgenticOS authors.
 
